@@ -40,11 +40,11 @@ DEFAULT_WATCH = [
 # keyword alert regex (zh)
 ALERT_RE = re.compile(
     r"(临期|母号|子号|封号潮|清退|宽限|账单日|席位|48team|k12|额度重置|翻车|中转|号池|拼车|车位|5x|10x)",
-    re.I,
+    re.IGNORECASE,
 )
 SPAM_RE = re.compile(
     r"(usdt|搬砖|取现|水房|车队|资金盘|刷单|精聊|一手|源头|公户|私户|国际户|代付|卡接|日赚|月入|无押|无本|关注吃瓜频道|bp888|bx561)",
-    re.I,
+    re.IGNORECASE,
 )
 
 
@@ -105,7 +105,7 @@ async def sweep(cfg: dict | None = None) -> dict:
     client = make_client(cfg)
     await client.connect()
     dialogs = {d.name: d for d in await client.get_dialogs(limit=300)}
-    alert_re = re.compile(cfg["alert_regex"], re.I)
+    alert_re = re.compile(cfg["alert_regex"], re.IGNORECASE)
     stats = {"scanned": 0, "new": 0, "alerts": 0}
     for name in cfg["watch"]:
         d = dialogs.get(name)
@@ -161,7 +161,7 @@ async def sweep(cfg: dict | None = None) -> dict:
                     (entity.id, top[0].id),
                 )
             print(f"[ok] {name}: +{count} new msgs")
-        except Exception as e:  # per-chat failure shouldn't abort the sweep
+        except Exception as e:  # noqa: BLE001 - per-chat failure shouldn't abort the sweep
             print(f"[err] {name}: {e}")
     con.commit()
     await client.disconnect()
@@ -181,7 +181,7 @@ def main(argv: list[str] | None = None) -> int:
         while True:
             try:
                 asyncio.run(sweep(cfg))
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001 - loop keeps running across transient failures
                 print("sweep err", e)
             print(f"sleeping {interval}s...")
             time.sleep(interval)
