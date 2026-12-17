@@ -17,7 +17,7 @@ import sqlite3
 import sys
 import time
 
-import socks
+from python_socks import ProxyType
 from telethon import TelegramClient
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -85,9 +85,9 @@ def make_client(cfg: dict) -> TelegramClient:
     p = cfg.get("proxy", {"type": DEFAULT_PROXY[0], "host": DEFAULT_PROXY[1], "port": DEFAULT_PROXY[2]})
     if p:
         ptype = {
-            "socks5": socks.SOCKS5,
-            "socks4": socks.SOCKS4,
-            "http": socks.HTTP,
+            "socks5": ProxyType.SOCKS5,
+            "socks4": ProxyType.SOCKS4,
+            "http": ProxyType.HTTP,
         }[p.get("type", "socks5")]
         prox = (ptype, p["host"], int(p["port"]))
     return TelegramClient(
