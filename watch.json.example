@@ -1,0 +1,16 @@
+{
+  "watch": [
+    "AI爱好者中文社区",
+    "极搜🔥中文搜索🔥chatgpt",
+    "LINUX DO Channel",
+    "📰AI中文社区｜AI新闻聚合"
+  ],
+  "alert_regex": "临期|母号|子号|封号潮|清退|宽限|账单日|席位|48team|k12|额度重置|翻车|中转|号池|拼车|车位|5x|10x",
+  "max_per_chat": 400,
+  "session": "tg_session.session",
+  "db": "watch.db",
+  "api_id": 611335,
+  "api_hash": "d524b414d21f4d37f08684c1df41ac9c",
+  "proxy": { "type": "socks5", "host": "127.0.0.1", "port": 17890 },
+  "loop_interval": 900
+}
